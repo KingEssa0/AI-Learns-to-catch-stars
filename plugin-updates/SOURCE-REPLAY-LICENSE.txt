@@ -1,0 +1,14 @@
+Source Replay License Agreement
+Copyright (c) 2026 Essa Khan. All rights reserved.
+
+This agreement is between you and Essa Khan, the licensor. JetBrains is not a party to this agreement and provides no warranties or support obligations for this plugin. To the maximum extent permitted by law, JetBrains has no liability under this agreement.
+
+Essa Khan grants you a non-exclusive, non-transferable license to install and use Source Replay for personal or internal business purposes without charge.
+
+You may not redistribute, sell, sublicense, modify, or create derivative works of the plugin, or reverse engineer, decompile, or disassemble it, except to the extent applicable law expressly permits despite this restriction. No source-code license or ownership rights are granted. You may make a backup copy for your own use.
+
+You must comply with applicable law and the rules of services and programs where you use the plugin. Automated edits must not be misrepresented as manual work or time spent coding.
+
+This license terminates if you violate its terms. On termination, stop using and delete your copies of the plugin.
+
+THE PLUGIN IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. TO THE EXTENT PERMITTED BY LAW, ESSA KHAN SHALL NOT BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE PLUGIN OR ITS USE. Nothing in this agreement excludes rights or liability that cannot lawfully be excluded.
