@@ -1,0 +1,11 @@
+Source Replay 1.5.0 — Exploration replay (simulation)
+
+Choose Tools > Source Replay: Fill or Stop (file or pasted code), or Fill from Folder. After choosing the source, select Direct replay or Exploration replay (simulation). Direct replay remains the default.
+
+Exploration replay inserts planning pauses before changed sections. Once enough new text has been typed, it removes up to two newly inserted draft lines and rewrites them. Matching original content is preserved. This is a staged simulation using the supplied final source, not a model generating code or learning from test results.
+
+The sidebar labels the mode as SIMULATION and offers planning-pause duration plus the existing pacing, pause/resume, and stop controls.
+
+Optional checkpoints: select an existing finite Run/Test configuration in the mode dialog. None is selected by default. The current draft is saved and the selected configuration is actually executed after each changed section. Output is displayed by IntelliJ in its normal Run/Test window. The sidebar reports the real process exit code (which does not necessarily equal the test-suite result). Partial code can fail compilation or tests. Replay resumes after process completion; it does not invent test output or change its target based on the result.
+
+Continue without waiting stops monitoring the checkpoint and resumes editing. It does not terminate a process that already started. Stop ends replay and leaves partial work for review. If tools or a user modify the document, replay stops rather than overwriting those changes. Existing run configurations may execute external tools or access services according to their own settings.
