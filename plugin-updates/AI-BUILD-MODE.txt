@@ -1,0 +1,15 @@
+Source Replay 1.6.0 — Local Ollama AI build mode
+
+Update Source Replay and restart IntelliJ. Start Ollama. The default endpoint is http://127.0.0.1:11434/v1/chat/completions and the default model is qwen2.5-coder:7b. This machine already has that local model installed. Tools > Source Replay: Local Ollama Settings can select qwen2.5-coder:3b for lower memory use. The plugin connects only to local HTTP endpoints, rejects cloud-named models, needs no API key, and downloads no models.
+
+Open a saved destination file, choose Tools > Source Replay: Fill or Stop, and supply finished code by source file or Paste code. In the mode dialog choose AI-planned build replay and an existing finite Run/Test configuration. Folder mode uses the same choices per file; the model receives only the current file, not a whole-project code index.
+
+The plugin shows the exact local endpoint and explains that chosen current/final code and up to 16,000 characters of Run/Test output go to local Ollama. No AI-supplied command or file path is executed. The selected existing configuration may execute external tools or use network services according to its own settings.
+
+Ollama creates complete-file milestones. Review every snapshot before starting. Steps can revisit any position in the file: imports, declarations, helpers, UI, logic, and startup code. Each milestone is compared with the live file, preserving matching content, and changed sections are replayed. The sidebar labels the work AI-planned and shows the current milestone and actual process status.
+
+After each milestone the draft is saved and the chosen Run/Test configuration actually runs. Output stays visible in IntelliJ. A nonzero process exit at an intermediate milestone can trigger up to two Ollama revision attempts using the real captured output. Each revision is typed and tested again. A missing/failed launch, exhausted repair attempts, changed destination, or failed final checkpoint stops for review. A zero process exit is recorded as a process outcome, not a guarantee that every test passed. There is no fabricated terminal output or injected test failure.
+
+The final snapshot is forced to the exact supplied target. If that final target fails tests, the plugin retains it and stops rather than silently changing the requested source. Stop cancels AI requests and replay, retains partial work, and stops watching a running test. A process that already started must be stopped in IntelliJ's Run/Test window. Direct replay and Exploration replay (simulation) remain available.
+
+Validation performed: Java 17 build, existing 500 comparison/order checks, 200 production timer replay checks in direct/simulation modes with mocked IDE services, plan/schema/local-endpoint/size-limit checks, and a live local Ollama sample. Ollama returned build milestones; a revision driven by an actual failing Python assertion then passed the sample assertions. A complete interactive IDE AI-mode session still needs user verification with a chosen project configuration.
