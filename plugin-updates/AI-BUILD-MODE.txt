@@ -1,4 +1,4 @@
-Source Replay 1.7.0 — Local Ollama AI build mode
+Source Replay 1.7.1 — Local Ollama AI build mode
 
 Update Source Replay and restart IntelliJ. Start Ollama. The default endpoint is http://127.0.0.1:11434/v1/chat/completions and the default model is qwen2.5-coder:7b. This machine already has that local model installed. Tools > Source Replay: Local Ollama Settings can select qwen2.5-coder:3b for lower memory use. The plugin connects only to local HTTP endpoints, rejects cloud-named models, needs no API key, and downloads no models.
 
@@ -15,3 +15,5 @@ The final snapshot is forced to the exact supplied target. If that final target 
 Validation performed: Java 17 build, existing 500 comparison/order checks, 200 production timer replay checks in direct/simulation modes with mocked IDE services, plan/schema/local-endpoint/size-limit checks, and a live local Ollama sample. Ollama returned build milestones; a revision driven by an actual failing Python assertion then passed the sample assertions. A complete interactive IDE AI-mode session still needs user verification with a chosen project configuration.
 
 Combined pacing: all AI milestones and AI-driven repairs include exploration planning pauses and a temporary rewind/rewrite of newly inserted draft lines. These pacing revisions are simulated; tests still run only after the complete milestone or AI repair is in place. AI repair attempts still depend on actual nonzero process exits. Standalone Exploration replay remains available without a model.
+
+1.7.1 cadence: correlated bursts with per-character variation, faster indentation, shorter punctuation gaps, and occasional token/line pauses. Base typing speed, variation, context pause chance, pause limit, and draft revision chance can be adjusted in the replay sidebar. Draft rewrites have a randomized trigger and default 35% chance rather than occurring in every changed section.
