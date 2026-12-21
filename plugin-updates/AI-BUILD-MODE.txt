@@ -1,8 +1,8 @@
-Source Replay 1.7.1 — Local Ollama AI build mode
+Source Replay 1.8.0 — Local Ollama AI build mode
 
 Update Source Replay and restart IntelliJ. Start Ollama. The default endpoint is http://127.0.0.1:11434/v1/chat/completions and the default model is qwen2.5-coder:7b. This machine already has that local model installed. Tools > Source Replay: Local Ollama Settings can select qwen2.5-coder:3b for lower memory use. The plugin connects only to local HTTP endpoints, rejects cloud-named models, needs no API key, and downloads no models.
 
-Open a saved destination file, choose Tools > Source Replay: Fill or Stop, and supply finished code by source file or Paste code. In the mode dialog choose AI-planned exploration replay and an existing finite Run/Test configuration. Folder mode uses the same choices per file; the model receives only the current file, not a whole-project code index.
+Open a saved destination file, choose Tools > Source Replay: Fill or Stop, and supply finished code by source file or Paste code. In the mode dialog choose AI-planned exploration replay and an existing finite Run/Test configuration. Whole-folder AI mode sends all supported source text to local Ollama to plan file order. Per-file planning receives the approved order and the status of earlier/later files.
 
 The plugin shows the exact local endpoint and explains that chosen current/final code and up to 16,000 characters of Run/Test output go to local Ollama. No AI-supplied command or file path is executed. The selected existing configuration may execute external tools or use network services according to its own settings.
 
@@ -17,3 +17,16 @@ Validation performed: Java 17 build, existing 500 comparison/order checks, 200 p
 Combined pacing: all AI milestones and AI-driven repairs include exploration planning pauses and a temporary rewind/rewrite of newly inserted draft lines. These pacing revisions are simulated; tests still run only after the complete milestone or AI repair is in place. AI repair attempts still depend on actual nonzero process exits. Standalone Exploration replay remains available without a model.
 
 1.7.1 cadence: correlated bursts with per-character variation, faster indentation, shorter punctuation gaps, and occasional token/line pauses. Base typing speed, variation, context pause chance, pause limit, and draft revision chance can be adjusted in the replay sidebar. Draft rewrites have a randomized trigger and default 35% chance rather than occurring in every changed section.
+
+1.8.0 whole-folder workflow:
+Choose Fill from Folder, select the finished source folder and a separate destination, and select AI-planned exploration replay with an existing finite Run/Test configuration. Ollama examines all supported source files and proposes an order. Review the order and reasons before any file is created. Every changed file must appear exactly once; unknown or duplicate AI paths are rejected. Matching and destination-only files are retained. Missing parent directories/files are created only when their turn arrives.
+
+Whole-folder AI limits: 64 text files, 120,000 source characters; individual files are at most 200,000 bytes. Large/binary files and common generated directories are skipped. A local model needs enough context for the selected source. Select a smaller source folder if the plan is truncated or invalid.
+
+Folder options default to local per-file commits and, in AI mode, occasional 3–4 minute breaks between files. Breaks have a countdown, Skip break, and Stop controls. No break occurs before the first or after the last file. Default probability is 20% after eligible file completions. Per-file AI milestone prompts can be enabled; otherwise the approved folder order runs without repeated milestone dialogs.
+
+Intermediate tests may fail because later files do not exist yet. The folder option to keep these failures pending is visible in the options and order review. Actual failures remain recorded. After bounded intermediate repairs, replay can finish the supplied file and proceed to later files; the complete folder is checked at the end. Final-file and final-folder failures stop for review rather than being presented as success. Supplied final file contents remain authoritative.
+
+Git: a local destination repository is initialized if none exists, using your configured Git identity. Existing Git hooks/signing settings are respected. Each completed file is saved, compared with its target, staged by literal path, and committed with a Source Replay message. Other staged files are excluded and remain staged. A pre-staged destination file, unresolved Git operation, nested repository, branch change, changed destination, or failed commit stops replay. Files already matching HEAD need no new commit. No push, author changes, backdating, or history rewriting occurs. A Git commit already in progress may finish after Stop; saved work and commits remain available for review.
+
+Validation: live local Ollama dependency ordering on a three-file sample; real temporary Git repositories including initial commits, unrelated staging, Unicode/literal paths, branch/staging guards, no-op commits, and hook failures; bounded break schedule tests without real multi-minute waits; existing typing/replay and schema tests. Full interactive folder replay with a user's project configuration still needs verification.
