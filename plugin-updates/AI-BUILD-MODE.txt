@@ -1,4 +1,8 @@
-Source Replay 1.10.0 — Local Ollama AI build mode
+Source Replay 1.10.1 — Local Ollama AI build mode
+
+1.10.1 — build without initial main.py contents:
+Start Tools > Source Replay: Live AI Build with an empty destination folder, a blank main.py, or a README-only project. Enter what you want built; initial source, attached references and an open source editor are all optional. The local model creates its starting files from the prompt before configuring/running them. Source Replay: Fill or Stop now also offers Build from prompt, and opens Live AI Build directly when no editor is open. Source-file and pasted-source replay keep their existing behavior. Existing nonblank files remain project context and are only changed as required by the goal. Harmless leading ./ on AI file paths is accepted; traversal and protected-path checks remain active. Verified with live local Ollama starting from all three cases and separate actual Python execution, plus path/schema and replay regression checks.
+
 
 1.10.0 — automatic run configurations and optional pointer actions:
 In Tools > Source Replay: Live AI Build, choose "Let AI create Run/Test configurations". You do not need an existing configuration. The model can create/select a saved Source Replay configuration using fixed templates for Python scripts, unittest discovery, pytest, Node scripts, Node tests, standalone Java source files, Gradle test or Maven test. Configurations are saved locally in the IDE workspace and can be inspected/edited under Run > Edit Configurations > Source Replay. Existing configurations are reused when their template, target and destination match; other configurations are never overwritten. Selecting an existing configuration keeps it fixed for the session; "No automatic tests" still builds unverified drafts.
