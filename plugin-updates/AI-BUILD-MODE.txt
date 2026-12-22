@@ -1,4 +1,7 @@
-Source Replay 1.9.0 — Local Ollama AI build mode
+Source Replay 1.9.1 — Local Ollama AI build mode
+
+1.9.1: Run/Test configuration is OPTIONAL in all AI modes. Choose Do not run a configuration to build saved, unverified drafts. No test process is launched, no test-driven repairs are attempted and no success is inferred. With a configuration selected, existing real checks and bounded repairs remain active. This supersedes the required-configuration wording in the older release notes below. Regression checks cover no-configuration completion for both AI file and folder replay, plus existing selected-configuration success/failure/cancellation and typing behavior.
+
 
 Update Source Replay and restart IntelliJ. Start Ollama. The default endpoint is http://127.0.0.1:11434/v1/chat/completions and the default model is qwen2.5-coder:7b. This machine already has that local model installed. Tools > Source Replay: Local Ollama Settings can select qwen2.5-coder:3b for lower memory use. The plugin connects only to local HTTP endpoints, rejects cloud-named models, needs no API key, and downloads no models.
 
